@@ -1,0 +1,26 @@
+{
+  "symbols": {},
+  "glue": {
+    "gpiod_errno": { "forwards": "errno as the last failed libgpiod call left it" },
+    "gpiod_chip": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_chip_info": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_line_info": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_info_event": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_line_settings": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_line_config": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_request_config": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_line_request": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_edge_event": { "methods": ["pointer", "fromPointer"] },
+    "gpiod_edge_event_buffer": { "methods": ["pointer", "fromPointer"] }
+  },
+  "helpers": {
+    "marshal": ["phpgd_live", "phpgd_optional", "phpgd_i32", "phpgd_u32", "phpgd_size", "phpgd_array_holds", "phpgd_array_long", "phpgd_offsets_in", "phpgd_values_in"],
+    "translate": []
+  },
+  "sites": {
+    "gpiod-null-handle": { "kind": "refusal", "outcome": 1, "probe": "tests/Probes/RefusalsTest.php" },
+    "gpiod-edge-event-borrowed-free": { "kind": "refusal", "outcome": 1, "probe": "tests/Probes/RefusalsTest.php" },
+    "gpiod-line-info-borrowed-free": { "kind": "refusal", "outcome": 1, "probe": "tests/Probes/RefusalsTest.php" }
+  },
+  "typemap": {}
+}

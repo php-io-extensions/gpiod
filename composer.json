@@ -1,0 +1,54 @@
+{
+    "name": "php-io-extensions/gpiod",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of libgpiod 2.2, compiled in: GPIO lines, their settings and edge events",
+    "keywords": [
+        "gpiod",
+        "libgpiod",
+        "gpio",
+        "digital-io",
+        "edge-events",
+        "linux",
+        "php-ext"
+    ],
+    "license": "(MIT and LGPL-2.1-or-later)",
+    "version": "0.11.0",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        }
+    },
+    "php-ext": {
+        "extension-name": "gpiod",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-gpiod",
+                "description": "Enable the gpiod extension",
+                "needs-value": false
+            }
+        ]
+    }
+}
