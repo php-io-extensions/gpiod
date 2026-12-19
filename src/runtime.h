@@ -30,7 +30,7 @@ typedef struct {
 
 static zend_always_inline phpgd_handle *phpgd_handle_from(zend_object *obj)
 {
-	return (phpgd_handle *) ((char *) obj - XtOffsetOf(phpgd_handle, std));
+	return (phpgd_handle *) ((char *) obj - offsetof(phpgd_handle, std));
 }
 
 /* Keeps errno for gpiod_errno() when a call answered failure. Directly after the native call. */
@@ -57,6 +57,8 @@ void *phpgd_optional(zval *zv);
 bool phpgd_i32(zend_long value, uint32_t arg_num, int *out);
 bool phpgd_u32(zend_long value, uint32_t arg_num, unsigned int *out);
 bool phpgd_size(zend_long value, uint32_t arg_num, size_t *out);
+/* A wait's int64_t nanoseconds from an int, or from a whole float: a 32-bit PHP int holds 2.1 seconds of them. */
+bool phpgd_timeout_ns(zval *value, uint32_t arg_num, int64_t *out);
 
 /* Copies the first count elements of a PHP array for a call that reads count of them. A null array
  * is a NULL pointer. False, with an exception, when the array is shorter or an element does not fit.

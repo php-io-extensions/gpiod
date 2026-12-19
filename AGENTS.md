@@ -9,6 +9,6 @@
 7. **`bindings.json`**: `glue`, `helpers`, `sites` and `typemap` are Angel's to edit.
 8. **The stub is the declaration.** Edit `stubs/*.stub.php`, regenerate with `php84 /opt/homebrew/opt/php@8.4/lib/php/build/gen_stub.php stubs`, commit both. Never hand-edit `*_arginfo.h`. One `src/<group>.c` per stub.
 9. **Build** on Linux: `bash install-debian-trixie.sh`. A Mac cannot compile this extension. No warnings from `src/` or `lib/`, on NTS and ZTS. The module exports `get_module` only.
-10. **Tests are Pest v4.** `tests/Libgpiod` ports upstream's own cases onto gpio-sim, under upstream's names and licence (GPL-2.0-or-later; `tests/` is not in the distributed package). `GPIOD_LINE` names a real line for `RealLineTest`.
+10. **Tests are Pest v5.** `tests/Libgpiod` ports upstream's own cases onto gpio-sim, under upstream's names and licence (GPL-2.0-or-later; `tests/` is not in the distributed package). `GPIOD_LINE` names a real line for `RealLineTest`.
 11. **Durable facts go in `.okf`.** Update the concept, bump its `generated.at`, append `.okf/log.md`.
-12. **Version** is `PHP_GPIOD_VERSION` in `php_gpiod.h`: 0.11.0. It moves with `composer.json`, and only past a published tag.
+12. **Version** is `PHP_GPIOD_VERSION` in `php_gpiod.h`: 0.12.0. It moves with `composer.json`, and only past a published tag.

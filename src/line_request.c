@@ -289,14 +289,18 @@ ZEND_FUNCTION(gpiod_line_request_wait_edge_events)
 {
 	zval *request_zv;
 	struct gpiod_line_request *request;
-	zend_long timeout_ns;
+	zval *timeout_zv;
+	int64_t timeout_ns;
 	int result;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(request_zv, phpgd_ce_gpiod_line_request)
-		Z_PARAM_LONG(timeout_ns)
+		Z_PARAM_NUMBER(timeout_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
+	if (!phpgd_timeout_ns(timeout_zv, 2, &timeout_ns)) {
+		RETURN_THROWS();
+	}
 	request = phpgd_live(request_zv, 1);
 	if (EG(exception)) {
 		RETURN_THROWS();

@@ -54,7 +54,7 @@ static void phpgd_free_object(zend_object *object)
 void phpgd_handle_setup(zend_class_entry *ce)
 {
 	memcpy(&phpgd_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	phpgd_handlers.offset = XtOffsetOf(phpgd_handle, std);
+	phpgd_handlers.offset = offsetof(phpgd_handle, std);
 	phpgd_handlers.free_obj = phpgd_free_object;
 	phpgd_handlers.clone_obj = NULL;
 	ce->create_object = phpgd_create_object;
@@ -142,13 +142,40 @@ bool phpgd_i32(zend_long value, uint32_t arg_num, int *out)
 	return true;
 }
 
+/* The PHP ints an unsigned int takes. Where a PHP int is 32 bits it holds every one by its bits. */
+#if SIZEOF_ZEND_LONG > 4
+# define PHPGD_UINT_FLOOR 0
+# define PHPGD_UINT_CEILING ((zend_long) UINT_MAX)
+#else
+# define PHPGD_UINT_FLOOR ZEND_LONG_MIN
+# define PHPGD_UINT_CEILING ZEND_LONG_MAX
+#endif
+
 bool phpgd_u32(zend_long value, uint32_t arg_num, unsigned int *out)
 {
-	if (value < 0 || value > (zend_long) UINT_MAX) {
+	if (value < PHPGD_UINT_FLOOR || value > PHPGD_UINT_CEILING) {
 		zend_argument_value_error(arg_num, "must be between 0 and %u", UINT_MAX);
 		return false;
 	}
 	*out = (unsigned int) value;
+	return true;
+}
+
+bool phpgd_timeout_ns(zval *value, uint32_t arg_num, int64_t *out)
+{
+	double d;
+
+	if (Z_TYPE_P(value) == IS_LONG) {
+		*out = (int64_t) Z_LVAL_P(value);
+		return true;
+	}
+	d = Z_DVAL_P(value);
+	/* 2^63 is the first double past INT64_MAX, and -2^63 is INT64_MIN exactly. A NaN fails both comparisons. */
+	if (!(d >= -9223372036854775808.0 && d < 9223372036854775808.0) || d != (double) (int64_t) d) {
+		zend_argument_value_error(arg_num, "must be a whole number of nanoseconds that fits 64 bits");
+		return false;
+	}
+	*out = (int64_t) d;
 	return true;
 }
 
@@ -208,7 +235,7 @@ bool phpgd_offsets_in(zval *array, uint32_t arg_num, size_t count, unsigned int 
 		if (i == count) {
 			break;
 		}
-		if (!phpgd_array_long(element, arg_num, 0, (zend_long) UINT_MAX, &v)) {
+		if (!phpgd_array_long(element, arg_num, PHPGD_UINT_FLOOR, PHPGD_UINT_CEILING, &v)) {
 			phpgd_free_array(*out);
 			*out = NULL;
 			return false;

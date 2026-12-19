@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: dd2391213d3d2b2de829f3173610eb8a24dfacb2 */
+ * Stub hash: dd8956c5fe7095ebbbad0226c18c0763a49c91a6 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gpiod_errno, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -38,7 +38,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gpiod_chip_wait_info_event, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, chip, gpiod_chip, 0)
-	ZEND_ARG_TYPE_INFO(0, timeout_ns, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, timeout_ns, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_gpiod_chip_read_info_event, 0, 1, gpiod_info_event, 1)

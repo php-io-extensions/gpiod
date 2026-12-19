@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-gpiod
 
-libgpiod 2.2.5 bound 1:1 and compiled in. Version 0.11.0. Linux only.
+libgpiod 2.2.5 bound 1:1 and compiled in. Version 0.12.0. Linux only.
 
 # API
 

@@ -59,8 +59,8 @@ function gpiod_chip_unwatch_line_info(gpiod_chip $chip, int $offset): int {}
 /** Get the file descriptor associated with the chip. */
 function gpiod_chip_get_fd(gpiod_chip $chip): int {}
 
-/** Wait for line status change events on any of the watched lines on the chip. */
-function gpiod_chip_wait_info_event(gpiod_chip $chip, int $timeout_ns): int {}
+/** Wait for line status change events on any of the watched lines on the chip. The timeout is an int, or a whole float: an int on a 32-bit PHP holds 2.1 seconds of nanoseconds. */
+function gpiod_chip_wait_info_event(gpiod_chip $chip, int|float $timeout_ns): int {}
 
 /** Read a single line status change event from the chip. */
 function gpiod_chip_read_info_event(gpiod_chip $chip): ?gpiod_info_event {}

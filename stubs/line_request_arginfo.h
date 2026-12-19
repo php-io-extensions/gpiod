@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8c30f2948c3b6a1fcfe53de4b312af09e560bd2e */
+ * Stub hash: 16c47479eb7cedcf33bf30ae296e0c5713b1d812 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gpiod_line_request_release, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, request, gpiod_line_request, 0)
@@ -63,7 +63,7 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gpiod_line_request_wait_edge_events, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, request, gpiod_line_request, 0)
-	ZEND_ARG_TYPE_INFO(0, timeout_ns, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, timeout_ns, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_gpiod_line_request_read_edge_events, 0, 3, IS_LONG, 0)

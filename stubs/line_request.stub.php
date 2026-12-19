@@ -53,8 +53,8 @@ function gpiod_line_request_reconfigure_lines(gpiod_line_request $request, ?gpio
 /** Get the file descriptor associated with a line request. */
 function gpiod_line_request_get_fd(gpiod_line_request $request): int {}
 
-/** Wait for edge events on any of the requested lines. */
-function gpiod_line_request_wait_edge_events(gpiod_line_request $request, int $timeout_ns): int {}
+/** Wait for edge events on any of the requested lines. The timeout is an int, or a whole float: an int on a 32-bit PHP holds 2.1 seconds of nanoseconds. */
+function gpiod_line_request_wait_edge_events(gpiod_line_request $request, int|float $timeout_ns): int {}
 
 /** Read a number of edge events from a line request. */
 function gpiod_line_request_read_edge_events(gpiod_line_request $request, ?gpiod_edge_event_buffer $buffer, int $max_events): int {}

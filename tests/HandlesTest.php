@@ -20,9 +20,19 @@ it('refuses an array shorter than the count libgpiod would read', function (): v
     expect(fn () => gpiod_line_config_add_line_settings($config, [1, 2], 3, null))
         ->toThrow(ValueError::class, 'gpiod_line_config_add_line_settings(): Argument #2 ($offsets) must hold at least 3 elements, 2 given')
         ->and(fn () => gpiod_line_config_set_output_values($config, [1], 2))->toThrow(ValueError::class)
-        ->and(fn () => gpiod_line_config_add_line_settings($config, [-1], 1, null))->toThrow(ValueError::class)
         ->and(fn () => gpiod_line_config_add_line_settings($config, ['1'], 1, null))->toThrow(TypeError::class)
         ->and(gpiod_line_config_get_num_configured_offsets($config))->toBe(0);
+
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => gpiod_line_config_add_line_settings($config, [-1], 1, null))->toThrow(ValueError::class)
+            ->and(gpiod_line_config_get_num_configured_offsets($config))->toBe(0);
+
+        return;
+    }
+
+    // A 32-bit PHP int holds an unsigned int by its bits, so -1 is offset 4294967295, which libgpiod takes.
+    expect(gpiod_line_config_add_line_settings($config, [-1], 1, null))->toBe(0)
+        ->and(gpiod_line_config_get_num_configured_offsets($config))->toBe(1);
 });
 
 it('wants a value for every requested line', function (): void {
@@ -70,4 +80,17 @@ it('fills an array, and takes nothing else in its place', function (): void {
     expect(gpiod_line_config_get_configured_offsets($config, $offsets, 8))->toBe(2)
         ->and($offsets)->toBe([3, 5])
         ->and(fn () => gpiod_line_config_get_configured_offsets($config, $text, 8))->toThrow(TypeError::class, 'must be of type ?array, string given');
+});
+
+it('takes a wait timeout as an int or a whole float, and refuses any other float', function (): void {
+    $chip = gpiod_chip::fromPointer(0);
+    $request = gpiod_line_request::fromPointer(0);
+
+    // The timeout is read before the handle, so a call that gets as far as the handle took its timeout.
+    expect(fn () => gpiod_chip_wait_info_event($chip, 5_000_000_000.0))->toThrow(ValueError::class, 'Argument #1 ($chip) holds NULL')
+        ->and(fn () => gpiod_chip_wait_info_event($chip, 0))->toThrow(ValueError::class, 'Argument #1 ($chip) holds NULL')
+        ->and(fn () => gpiod_line_request_wait_edge_events($request, -1.0))->toThrow(ValueError::class, 'Argument #1 ($request) holds NULL')
+        ->and(fn () => gpiod_chip_wait_info_event($chip, 0.5))->toThrow(ValueError::class, 'Argument #2 ($timeout_ns) must be a whole number of nanoseconds that fits 64 bits')
+        ->and(fn () => gpiod_chip_wait_info_event($chip, NAN))->toThrow(ValueError::class, 'Argument #2 ($timeout_ns)')
+        ->and(fn () => gpiod_line_request_wait_edge_events($request, 2.0 ** 63))->toThrow(ValueError::class, 'Argument #2 ($timeout_ns)');
 });

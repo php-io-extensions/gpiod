@@ -172,14 +172,18 @@ ZEND_FUNCTION(gpiod_chip_wait_info_event)
 {
 	zval *chip_zv;
 	struct gpiod_chip *chip;
-	zend_long timeout_ns;
+	zval *timeout_zv;
+	int64_t timeout_ns;
 	int result;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(chip_zv, phpgd_ce_gpiod_chip)
-		Z_PARAM_LONG(timeout_ns)
+		Z_PARAM_NUMBER(timeout_zv)
 	ZEND_PARSE_PARAMETERS_END();
 
+	if (!phpgd_timeout_ns(timeout_zv, 2, &timeout_ns)) {
+		RETURN_THROWS();
+	}
 	chip = phpgd_live(chip_zv, 1);
 	if (EG(exception)) {
 		RETURN_THROWS();
